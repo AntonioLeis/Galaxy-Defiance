@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bqb20vy65veg1"]
+[gd_scene format=3 uid="uid://bqb20vy65veg1"]
 
 [ext_resource type="PackedScene" uid="uid://d3fdd3hdc7p1q" path="res://enemies/enemy.tscn" id="1_dnrk4"]
 [ext_resource type="Texture2D" uid="uid://k3ohr620r3mh" path="res://assets/green_enemy.png" id="2_d0md0"]
@@ -27,7 +27,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cqwvj")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move",
 "speed": 5.0
 }]
@@ -38,25 +38,25 @@ radius = 8.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jkdc"]
 radius = 6.0
 
-[node name="GreenEnemy" instance=ExtResource("1_dnrk4")]
+[node name="GreenEnemy" unique_id=1211075789 instance=ExtResource("1_dnrk4")]
 
-[node name="AnimatedSprite2D" parent="." index="0"]
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1893492805]
 sprite_frames = SubResource("SpriteFrames_dgwsu")
 animation = &"move"
 autoplay = "move"
 frame_progress = 0.950633
 
-[node name="StatsComponent" parent="." index="1"]
+[node name="StatsComponent" parent="." index="1" unique_id=785738920]
 health = 3
 
-[node name="MoveComponent" parent="." index="2"]
+[node name="MoveComponent" parent="." index="2" unique_id=817381417]
 velocity = Vector2(0, 40)
 
-[node name="VisibleOnScreenNotifier2D" parent="." index="3"]
+[node name="VisibleOnScreenNotifier2D" parent="." index="3" unique_id=379212734]
 scale = Vector2(0.8, 0.8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(1652491340) index="0" unique_id=1137096330]
 shape = SubResource("CircleShape2D_ahfvi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(600461571) index="0" unique_id=860155772]
 shape = SubResource("CircleShape2D_3jkdc")

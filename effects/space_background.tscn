@@ -1,38 +1,38 @@
-[gd_scene load_steps=5 format=3 uid="uid://qbxorymo61wc"]
+[gd_scene format=3 uid="uid://qbxorymo61wc"]
 
 [ext_resource type="Texture2D" uid="uid://b2dw05cpwbnvt" path="res://assets/space.png" id="1_t3m3m"]
 [ext_resource type="Script" uid="uid://b67dfu1p4hmuv" path="res://effects/space_background.gd" id="1_v4l4t"]
 [ext_resource type="Texture2D" uid="uid://bgbmts7byhm1y" path="res://assets/far_stars.png" id="2_vo7q4"]
 [ext_resource type="Texture2D" uid="uid://cko25i13l0mqy" path="res://assets/close_stars.png" id="3_arppk"]
 
-[node name="SpaceBackground" type="ParallaxBackground"]
+[node name="SpaceBackground" type="ParallaxBackground" unique_id=228215151]
 script = ExtResource("1_v4l4t")
 
-[node name="SpaceLayer" type="ParallaxLayer" parent="."]
+[node name="SpaceLayer" type="ParallaxLayer" parent="." unique_id=1455635220]
 unique_name_in_owner = true
 motion_mirroring = Vector2(0, 240)
 
-[node name="Space" type="TextureRect" parent="SpaceLayer"]
+[node name="Space" type="TextureRect" parent="SpaceLayer" unique_id=1287763894]
 offset_right = 160.0
 offset_bottom = 240.0
 texture = ExtResource("1_t3m3m")
 stretch_mode = 1
 
-[node name="FarStarsLayer" type="ParallaxLayer" parent="."]
+[node name="FarStarsLayer" type="ParallaxLayer" parent="." unique_id=1585198381]
 unique_name_in_owner = true
 motion_mirroring = Vector2(0, 240)
 
-[node name="FarStars" type="TextureRect" parent="FarStarsLayer"]
+[node name="FarStars" type="TextureRect" parent="FarStarsLayer" unique_id=2132426518]
 offset_right = 160.0
 offset_bottom = 240.0
 texture = ExtResource("2_vo7q4")
 stretch_mode = 1
 
-[node name="CloseStarsLayer" type="ParallaxLayer" parent="."]
+[node name="CloseStarsLayer" type="ParallaxLayer" parent="." unique_id=967958780]
 unique_name_in_owner = true
 motion_mirroring = Vector2(0, 240)
 
-[node name="TextureRect" type="TextureRect" parent="CloseStarsLayer"]
+[node name="TextureRect" type="TextureRect" parent="CloseStarsLayer" unique_id=1743477650]
 offset_right = 160.0
 offset_bottom = 240.0
 texture = ExtResource("3_arppk")

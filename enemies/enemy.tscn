@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://d3fdd3hdc7p1q"]
+[gd_scene format=3 uid="uid://d3fdd3hdc7p1q"]
 
 [ext_resource type="Script" uid="uid://t72iu57aslek" path="res://components/stats_component.gd" id="1_eskvc"]
 [ext_resource type="Script" uid="uid://piay3ad83kao" path="res://enemies/enemy.gd" id="1_lsgy0"]
@@ -17,61 +17,61 @@
 [ext_resource type="AudioStream" uid="uid://bb8ipwav8swta" path="res://sounds/hit_sound.wav" id="15_bkk4c"]
 [ext_resource type="Script" uid="uid://ckex5xwalwvcq" path="res://components/variable_pitch_audio_stream_player.gd" id="16_7yrv5"]
 
-[node name="Enemy" type="Node2D"]
+[node name="Enemy" type="Node2D" unique_id=1158490191]
 script = ExtResource("1_lsgy0")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1893492805]
 
-[node name="StatsComponent" type="Node" parent="."]
+[node name="StatsComponent" type="Node" parent="." unique_id=785738920]
 script = ExtResource("1_eskvc")
 
-[node name="MoveComponent" type="Node" parent="." node_paths=PackedStringArray("actor")]
+[node name="MoveComponent" type="Node" parent="." unique_id=817381417 node_paths=PackedStringArray("actor")]
 script = ExtResource("2_yuwln")
 actor = NodePath("..")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=379212734]
 
-[node name="ScaleComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="ScaleComponent" type="Node" parent="." unique_id=1934633495 node_paths=PackedStringArray("sprite")]
 script = ExtResource("3_8f6v6")
 sprite = NodePath("../AnimatedSprite2D")
 
-[node name="FlashComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="FlashComponent" type="Node" parent="." unique_id=1275924113 node_paths=PackedStringArray("sprite")]
 script = ExtResource("4_bn741")
 sprite = NodePath("../AnimatedSprite2D")
 
-[node name="ShakeComponent" type="Node" parent="." node_paths=PackedStringArray("node")]
+[node name="ShakeComponent" type="Node" parent="." unique_id=1948090316 node_paths=PackedStringArray("node")]
 script = ExtResource("5_f2ppf")
 node = NodePath("../AnimatedSprite2D")
 
-[node name="HurtboxComponent" type="Area2D" parent="."]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1652491340]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("7_i0wgq")
 
-[node name="HitboxComponent" type="Area2D" parent="."]
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=600461571]
 collision_layer = 0
 script = ExtResource("8_3xwef")
 
-[node name="HurtComponent" type="Node" parent="." node_paths=PackedStringArray("stats_component", "hurtbox_component")]
+[node name="HurtComponent" type="Node" parent="." unique_id=40224318 node_paths=PackedStringArray("stats_component", "hurtbox_component")]
 script = ExtResource("9_bur4g")
 stats_component = NodePath("../StatsComponent")
 hurtbox_component = NodePath("../HurtboxComponent")
 
-[node name="SpawnerComponent" type="Node2D" parent="."]
+[node name="SpawnerComponent" type="Node2D" parent="." unique_id=861493636]
 script = ExtResource("10_xdlrb")
 scene = ExtResource("11_w4t87")
 
-[node name="DestroyedComponent" type="Node" parent="." node_paths=PackedStringArray("actor", "stats_component", "destroy_effect_spawner_component")]
+[node name="DestroyedComponent" type="Node" parent="." unique_id=1089204986 node_paths=PackedStringArray("actor", "stats_component", "destroy_effect_spawner_component")]
 script = ExtResource("12_4nflg")
 actor = NodePath("..")
 stats_component = NodePath("../StatsComponent")
 destroy_effect_spawner_component = NodePath("../SpawnerComponent")
 
-[node name="ScoreComponent" type="Node" parent="."]
+[node name="ScoreComponent" type="Node" parent="." unique_id=1085545024]
 script = ExtResource("13_sqqif")
 game_stats = ExtResource("14_tjbta")
 
-[node name="VariablePitchAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="VariablePitchAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1650829326]
 stream = ExtResource("15_bkk4c")
 volume_db = 5.0
 bus = &"Sounds"

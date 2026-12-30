@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://b67qjuigi4dvn"]
+[gd_scene format=3 uid="uid://b67qjuigi4dvn"]
 
 [ext_resource type="Script" uid="uid://8jgdt5ugek62" path="res://player_ship/ship.gd" id="1_mqtmi"]
 [ext_resource type="Texture2D" uid="uid://csv6axkat2gqy" path="res://assets/ship.png" id="1_r7y1d"]
@@ -36,7 +36,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_an4xm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bank_left",
 "speed": 5.0
 }, {
@@ -44,7 +44,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lkhua")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bank_right",
 "speed": 5.0
 }, {
@@ -52,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gwe7y")
 }],
-"loop": true,
+"loop": 1,
 "name": &"center",
 "speed": 5.0
 }]
@@ -90,7 +90,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_36k3p")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bank_left",
 "speed": 5.0
 }, {
@@ -101,7 +101,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nitdh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bank_right",
 "speed": 5.0
 }, {
@@ -112,85 +112,85 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_osne7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"center",
 "speed": 10.0
 }]
 
-[node name="Ship" type="Node2D"]
+[node name="Ship" type="Node2D" unique_id=1074690396]
 script = ExtResource("1_mqtmi")
 
-[node name="StatsComponent" type="Node" parent="."]
+[node name="StatsComponent" type="Node" parent="." unique_id=788761179]
 script = ExtResource("2_mw50h")
 
-[node name="Anchor" type="Node2D" parent="."]
+[node name="Anchor" type="Node2D" parent="." unique_id=1634795653]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Anchor"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Anchor" unique_id=1241612776]
 sprite_frames = SubResource("SpriteFrames_h24ni")
 animation = &"center"
 autoplay = "center"
 
-[node name="FlameAnimatedSprite" type="AnimatedSprite2D" parent="Anchor"]
+[node name="FlameAnimatedSprite" type="AnimatedSprite2D" parent="Anchor" unique_id=127036871]
 unique_name_in_owner = true
 position = Vector2(0, 16)
 sprite_frames = SubResource("SpriteFrames_u31ju")
 animation = &"center"
 autoplay = "center"
 
-[node name="MoveComponent" type="Node" parent="." node_paths=PackedStringArray("actor")]
+[node name="MoveComponent" type="Node" parent="." unique_id=1101242687 node_paths=PackedStringArray("actor")]
 script = ExtResource("2_ehosm")
 actor = NodePath("..")
 
-[node name="MoveInputComponent" type="Node" parent="." node_paths=PackedStringArray("move_component")]
+[node name="MoveInputComponent" type="Node" parent="." unique_id=2048734269 node_paths=PackedStringArray("move_component")]
 script = ExtResource("3_xfx7j")
 move_stats = ExtResource("4_dgl6u")
 move_component = NodePath("../MoveComponent")
 
-[node name="PositionClampComponent" type="Node2D" parent="." node_paths=PackedStringArray("actor")]
+[node name="PositionClampComponent" type="Node2D" parent="." unique_id=933088816 node_paths=PackedStringArray("actor")]
 script = ExtResource("5_vqpx2")
 actor = NodePath("..")
 
-[node name="LeftMuzzle" type="Marker2D" parent="."]
+[node name="LeftMuzzle" type="Marker2D" parent="." unique_id=682193995]
 position = Vector2(-5, -4)
 
-[node name="RightMuzzle" type="Marker2D" parent="."]
+[node name="RightMuzzle" type="Marker2D" parent="." unique_id=1361500805]
 position = Vector2(5, -4)
 
-[node name="SpawnerComponent" type="Node2D" parent="."]
+[node name="SpawnerComponent" type="Node2D" parent="." unique_id=454091509]
 script = ExtResource("7_26x81")
 scene = ExtResource("8_ypby4")
 
-[node name="FireRateTimer" type="Timer" parent="."]
+[node name="FireRateTimer" type="Timer" parent="." unique_id=1928243061]
 wait_time = 0.4
 autostart = true
 
-[node name="ScaleComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="ScaleComponent" type="Node" parent="." unique_id=1716520996 node_paths=PackedStringArray("sprite")]
 script = ExtResource("9_72otb")
 sprite = NodePath("../Anchor")
 
-[node name="HurtboxComponent" type="Area2D" parent="."]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1169911411]
 collision_mask = 0
 script = ExtResource("12_76ubl")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HurtboxComponent"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HurtboxComponent" unique_id=901348513]
 polygon = PackedVector2Array(-8, 2, -3, -3, -3, -4, -1, -7, 1, -7, 3, -4, 3, -3, 8, 2, 8, 4, 5, 4, 5, 7, -5, 7, -5, 4, -8, 4)
 
-[node name="HurtComponent" type="Node" parent="." node_paths=PackedStringArray("stats_component", "hurtbox_component")]
+[node name="HurtComponent" type="Node" parent="." unique_id=1376606483 node_paths=PackedStringArray("stats_component", "hurtbox_component")]
 script = ExtResource("13_6ric4")
 stats_component = NodePath("../StatsComponent")
 hurtbox_component = NodePath("../HurtboxComponent")
 
-[node name="ExplosionSpawnerComponent" type="Node2D" parent="."]
+[node name="ExplosionSpawnerComponent" type="Node2D" parent="." unique_id=1583350467]
 script = ExtResource("7_26x81")
 scene = ExtResource("14_b7pps")
 
-[node name="DestroyedComponent" type="Node" parent="." node_paths=PackedStringArray("actor", "stats_component", "destroy_effect_spawner_component")]
+[node name="DestroyedComponent" type="Node" parent="." unique_id=1185285963 node_paths=PackedStringArray("actor", "stats_component", "destroy_effect_spawner_component")]
 script = ExtResource("14_tctej")
 actor = NodePath("..")
 stats_component = NodePath("../StatsComponent")
 destroy_effect_spawner_component = NodePath("../ExplosionSpawnerComponent")
 
-[node name="VariablePitchAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="VariablePitchAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1001251683]
 stream = ExtResource("16_skfy5")
 bus = &"Sounds"
 script = ExtResource("16_u0wy7")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://pvkhxs60jkek"]
+[gd_scene format=3 uid="uid://pvkhxs60jkek"]
 
 [ext_resource type="Script" uid="uid://cc7vho3vbc6fu" path="res://projectiles/pink_enemy_projectile.gd" id="1_0mt2y"]
 [ext_resource type="Texture2D" uid="uid://cn58xq0j8k83o" path="res://assets/pink_enemy_projectile.png" id="1_dkn38"]
@@ -37,7 +37,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nubkg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -82,41 +82,39 @@ _data = {
 &"ocillate": SubResource("Animation_4s41w")
 }
 
-[node name="PinkEnemyProjectile" type="Node2D"]
+[node name="PinkEnemyProjectile" type="Node2D" unique_id=695869378]
 script = ExtResource("1_0mt2y")
 
-[node name="Anchor" type="Node2D" parent="."]
+[node name="Anchor" type="Node2D" parent="." unique_id=2111391155]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Anchor"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Anchor" unique_id=1553097858]
 sprite_frames = SubResource("SpriteFrames_dr1ru")
 autoplay = "default"
 frame = 2
 frame_progress = 0.424182
 
-[node name="HitboxComponent" type="Area2D" parent="Anchor"]
+[node name="HitboxComponent" type="Area2D" parent="Anchor" unique_id=1238472480]
 collision_layer = 0
 script = ExtResource("2_yirco")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Anchor/HitboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Anchor/HitboxComponent" unique_id=438397337]
 shape = SubResource("CircleShape2D_mie6l")
 
-[node name="MoveComponent" type="Node" parent="." node_paths=PackedStringArray("actor")]
+[node name="MoveComponent" type="Node" parent="." unique_id=1733128632 node_paths=PackedStringArray("actor")]
 script = ExtResource("3_sky1c")
 actor = NodePath("..")
 velocity = Vector2(0, 30)
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=332568476]
 position = Vector2(2.08616e-07, -1.78814e-07)
 scale = Vector2(0.4, 0.4)
 
-[node name="ScaleComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="ScaleComponent" type="Node" parent="." unique_id=1960472984 node_paths=PackedStringArray("sprite")]
 script = ExtResource("4_btq1p")
 sprite = NodePath("../Anchor/AnimatedSprite2D")
 scale_amount = Vector2(2, 2)
 scale_duration = 1.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_jpj85")
-}
-autoplay = "ocillate"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1147102249]
+libraries/ = SubResource("AnimationLibrary_jpj85")
+autoplay = &"ocillate"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://3c0cr3714r4k"]
+[gd_scene format=3 uid="uid://3c0cr3714r4k"]
 
 [ext_resource type="Script" uid="uid://cmf6svv6mqmdg" path="res://projectiles/laser.gd" id="1_s8ymk"]
 [ext_resource type="Texture2D" uid="uid://bps3n0kedeihb" path="res://assets/laser_small.png" id="1_xqkrq"]
@@ -10,37 +10,37 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij2m5"]
 size = Vector2(4, 8)
 
-[node name="Laser" type="Node2D"]
+[node name="Laser" type="Node2D" unique_id=1546142918]
 script = ExtResource("1_s8ymk")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=333534763]
 texture = ExtResource("1_xqkrq")
 
-[node name="MoveComponent" type="Node" parent="." node_paths=PackedStringArray("actor")]
+[node name="MoveComponent" type="Node" parent="." unique_id=1090602542 node_paths=PackedStringArray("actor")]
 script = ExtResource("2_jtyhi")
 actor = NodePath("..")
 velocity = Vector2(0, -200)
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=891361764]
 position = Vector2(4.76837e-07, 1)
 scale = Vector2(0.2, 0.4)
 
-[node name="ScaleComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="ScaleComponent" type="Node" parent="." unique_id=23101583 node_paths=PackedStringArray("sprite")]
 script = ExtResource("4_leo26")
 sprite = NodePath("../Sprite2D")
 scale_amount = Vector2(2, 2)
 scale_duration = 1.0
 
-[node name="FlashComponent" type="Node" parent="." node_paths=PackedStringArray("sprite")]
+[node name="FlashComponent" type="Node" parent="." unique_id=733217506 node_paths=PackedStringArray("sprite")]
 script = ExtResource("5_m0t6r")
 sprite = NodePath("../Sprite2D")
 flash_duration = 0.1
 
-[node name="HitboxComponent" type="Area2D" parent="."]
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=570060812]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("6_kqqe3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1810716984]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_ij2m5")
